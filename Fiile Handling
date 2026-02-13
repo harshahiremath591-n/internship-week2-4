@@ -1,0 +1,24 @@
+#Creat and write to file
+file=open("student.text","w")
+file.write("This is a student file")
+file.close()
+print("File created and data written successfully")
+#Append data
+while True:
+    name=input("Enter student name (or 'exit' to stop): ")
+    roll=input("Enter student roll number: ")
+    branch=input("Enter student branch: ")
+    university=input("Enter student university: ")
+    file=open("student.text","a")
+    file.write(f"Name: {name}, Roll: {roll}, Branch: {branch}, University: {university}\n")
+    file.close()
+    choice=input("Do you want to add another student? (yes/no): ")
+    if choice.lower()!="yes":
+        break
+    #Read file Data
+    print("\nStudent Information:")
+    file=open("student.text","r")
+    data=file.read()
+    print(data)
+    file.close()
+    
